@@ -1,23 +1,40 @@
 <!DOCTYPE html>
-<html>
-<head><title>Lando Key Manager</title></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lando | VIP Admin</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; text-align: center; padding: 50px; }
+        .card { background: #1e1e1e; padding: 20px; border-radius: 10px; display: inline-block; border: 1px solid #333; }
+        input { padding: 10px; margin: 10px; border-radius: 5px; border: none; width: 80%; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        #output { background: #000; color: #0f0; padding: 15px; margin-top: 20px; text-align: left; font-family: monospace; border-radius: 5px; display: none; }
+    </style>
+</head>
 <body>
-    <h2>Generate VIP Key</h2>
-    <input type="text" id="keyName" placeholder="Enter Username">
-    <input type="date" id="expiry">
-    <button onclick="generateKey()">Create Key</button>
-    <pre id="output"></pre>
+    <div class="card">
+        <h2>Lando Key Generator</h2>
+        <p>Use this to format your Firebase entries</p>
+        <input type="text" id="username" placeholder="Target Username">
+        <input type="date" id="expiryDate">
+        <br>
+        <button onclick="generate()">Generate Entry</button>
+        <div id="output"></div>
+    </div>
 
     <script>
-        function generateKey() {
-            const name = document.getElementById('keyName').value;
-            const date = document.getElementById('expiry').value.split('-').reverse().join('/');
-            const json = {
-                "Ma": { [name]: { "e": date } },
-                "Ser": "BOX-VIP-ONLINE-DRAG"
-            };
-            document.getElementById('output').innerText = JSON.stringify(json, null, 2);
-            alert("Copy this JSON into your xw.txt file on GitHub!");
+        function generate() {
+            const user = document.getElementById('username').value;
+            const rawDate = document.getElementById('expiryDate').value;
+            if(!user || !rawDate) return alert("Fill everything in!");
+            
+            // Formats date to DD/MM/YYYY for the script
+            const d = rawDate.split('-');
+            const formattedDate = `${d[2]}/${d[1]}/${d[0]}`;
+            
+            const out = document.getElementById('output');
+            out.style.display = "block";
+            out.innerHTML = `<strong>Firebase Entry:</strong><br>Name: ${user}<br>Expiry: ${formattedDate}`;
         }
     </script>
 </body>
